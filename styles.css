@@ -426,7 +426,7 @@ h2 {
   .split-center { align-items: center; }
 }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.75rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.75rem; }
 
 .card {
   background: var(--surface);
@@ -518,7 +518,7 @@ video.media { aspect-ratio: 16 / 10; background: #09090b; }
 .address { font-size: 1.15rem; font-weight: 500; color: var(--heading); }
 .contact-col { display: flex; flex-direction: column; gap: 1.75rem; align-items: flex-start; }
 
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
   #contact .split { grid-template-columns: 1fr 1fr 1.1fr; align-items: center; }
 }
 
@@ -727,6 +727,7 @@ video.media { aspect-ratio: 16 / 10; background: #09090b; }
   width: calc(100% - 2rem);
   max-width: 440px;
   max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
   background: var(--bg-dark);
   color: var(--text);
@@ -870,6 +871,106 @@ body:has(dialog[open]) { overflow: hidden; }
 .tracking-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-family: var(--font-display); pointer-events: none; }
 .tracking-loading[hidden] { display: none; }
 .tracking-hint { padding: 0.85rem 1.25rem; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+/* 17. Responsive fin: telefoane, tablete, landscape, monitoare mari --- */
+.container {
+  padding-left: max(clamp(1rem, 4vw, 1.5rem), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(1rem, 4vw, 1.5rem), env(safe-area-inset-right, 0px));
+}
+.section { padding-top: clamp(3.5rem, 9vw, 5.5rem); padding-bottom: clamp(3.5rem, 9vw, 5.5rem); }
+.section-head { margin-bottom: clamp(2rem, 5vw, 3rem); }
+.split, .ro-hubs-grid, .intl-grid { gap: clamp(2rem, 5vw, 3rem); }
+/* fără asta, cuvintele lungi „împing” coloanele grilei în afara ecranului */
+.split > *, .ro-hubs-grid > *, .intl-grid > *, .intl-network > *, .cards > * { min-width: 0; }
+
+.hero { min-height: 78vh; min-height: clamp(440px, 74svh, 820px); }
+.hero h1 { font-size: clamp(2rem, 6.2vw + 0.4rem, 4rem); overflow-wrap: break-word; }
+.intl-title { font-size: clamp(1.5rem, 5.4vw, 2.55rem); overflow-wrap: anywhere; }
+h2 { overflow-wrap: break-word; }
+.stat-value { font-size: clamp(1.6rem, 4.5vw, 2rem); }
+
+/* ținte tactile ≥ 40–44px */
+.nav-toggle { width: 44px; height: 44px; padding: 0; align-items: center; justify-content: center; }
+.phone { padding: 0.55rem 0; }
+.theme-toggle { min-height: 40px; }
+
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; padding-top: 2rem; padding-bottom: 2rem; }
+  .triptych-panel { min-height: 380px; padding: 3rem 1.5rem; }
+}
+
+/* tablete: ultimul card impar ocupă tot rândul (fără „orfan”) */
+@media (min-width: 600px) and (max-width: 960px) {
+  .cards > :last-child:nth-child(odd):not(.card-video) { grid-column: 1 / -1; }
+  .cards:has(.card-video) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+}
+
+/* contact: 2 coloane + imagine pe tot rândul între 860 și 1099px */
+@media (min-width: 860px) and (max-width: 1099px) {
+  #contact .split > :last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 1180px) {
+  .nav a { padding: 0.6rem 0; }
+}
+
+@media (max-width: 600px) {
+  .media-tall { max-height: 320px; }
+  .media-short { max-height: 240px; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .tracking-frame-wrap iframe { min-height: 420px; }
+  /* butonul „Date firmă”: cerc jos-stânga, nu mai acoperă textul */
+  .company-id-trigger {
+    top: auto; right: auto;
+    left: max(1rem, env(safe-area-inset-left, 0px));
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    transform: none;
+    width: 44px; height: 44px; padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  .company-id-trigger:hover { transform: none; }
+  .to-top {
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 380px) {
+  .header-inner, .header-actions { gap: 0.5rem; }
+  .brand { font-size: 1.05rem; }
+  .theme-toggle { padding: 0.42rem 0.65rem; }
+  .eyebrow { letter-spacing: 0.08em; }
+  .stat { padding-left: 0.8rem; }
+  .card { padding: 1.5rem; }
+}
+
+/* telefon în landscape și ecrane scurte */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root { --header-h: 56px; }
+  .hero { min-height: 0; }
+  .hero-content { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin-bottom: 0.9rem; }
+  .lead { margin-bottom: 1.25rem; }
+  .section { padding-top: 3rem; padding-bottom: 3rem; }
+  .triptych-panel { min-height: 0; }
+  .brand { font-size: 1.15rem; }
+}
+
+/* monitoare mari: scalăm tot ce e în rem și lărgim containerul */
+@media (min-width: 1600px) {
+  html { font-size: 112.5%; }
+  :root { --header-h: 84px; --truck-w: 200px; }
+  .container { max-width: 1320px; }
+  .truck-lane { height: 90px; }
+}
+@media (min-width: 2200px) {
+  html { font-size: 125%; }
+  :root { --header-h: 92px; --truck-w: 240px; --lane-pad: 48px; }
+  .container { max-width: 1500px; }
+  .truck-lane { height: 104px; }
+}
 
 /* 15. Mișcare redusă -------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
